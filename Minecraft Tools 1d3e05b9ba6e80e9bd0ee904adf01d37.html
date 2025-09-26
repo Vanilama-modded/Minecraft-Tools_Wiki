@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minecraft Tools Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: -1px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: #2a2a2a;
+            border: 1px solid #3a3a3a;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #2a2a2a;
+            table-layout: fixed;
+        }
+
+        th {
+            background: #1a1a1a;
+            color: #ffffff;
+            padding: 20px 15px;
+            text-align: left;
+            font-weight: 500;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid #3a3a3a;
+        }
+
+        td {
+            padding: 18px 15px;
+            border-bottom: 1px solid #3a3a3a;
+            transition: background-color 0.2s ease;
+        }
+
+        tr:hover {
+            background-color: #333333;
+        }
+
+        .category {
+            font-weight: 500;
+            color: #ffffff;
+            font-size: 1.1rem;
+        }
+
+        .description {
+            color: #b0b0b0;
+            line-height: 1.6;
+        }
+
+        .links {
+            max-width: 470px;
+        }
+
+        .link {
+            display: inline-block;
+            background: linear-gradient(135deg, #3a3a3a 0%, #4a4a4a 100%);
+            color: #ffffff;
+            padding: 10px 18px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+            border: 1px solid #5a5a5a;
+            margin: 4px 6px 4px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .link:hover {
+            background: linear-gradient(135deg, #4a4a4a 0%, #5a5a5a 100%);
+            border-color: #6a6a6a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .link:hover::before {
+            left: 100%;
+        }
+
+        .link:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Different color variations for link types */
+        .link.tool {
+            background: linear-gradient(135deg, #2d4a2d 0%, #3d5a3d 100%);
+            border-color: #4d6a4d;
+        }
+
+        .link.tool:hover {
+            background: linear-gradient(135deg, #3d5a3d 0%, #4d6a4d 100%);
+            border-color: #5d7a5d;
+        }
+
+        .link.generator {
+            background: linear-gradient(135deg, #2d3a4a 0%, #3d4a5a 100%);
+            border-color: #4d5a6a;
+        }
+
+        .link.generator:hover {
+            background: linear-gradient(135deg, #3d4a5a 0%, #4d5a6a 100%);
+            border-color: #5d6a7a;
+        }
+
+        .link.wiki {
+            background: linear-gradient(135deg, #4a3a2d 0%, #5a4a3d 100%);
+            border-color: #6a5a4d;
+        }
+
+        .link.wiki:hover {
+            background: linear-gradient(135deg, #5a4a3d 0%, #6a5a4d 100%);
+            border-color: #7a6a5d;
+        }
+
+        /* Auto-tiling link container */
+        .links {
+            display: block;
+            max-width: 470px;
+        }
+        
+        .links .link {
+            display: inline-block;
+            margin: 4px 6px 4px 0;
+        }
+
+        .link {
+            flex: 0 1 auto;
+            min-width: fit-content;
+            white-space: nowrap;
+        }
+
+        .price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            font-weight: 500;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            min-width: 80px;
+            border-radius: 4px;
+        }
+
+        .price.free {
+            background: #2d4a2d;
+            color: #7dd87d;
+        }
+
+        .price.freemium {
+            background: #4a3a2d;
+            color: #ffb366;
+        }
+
+        .price.paid {
+            background: #4a2d2d;
+            color: #ff7d7d;
+        }
+
+        .price i {
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* Column width specifications */
+        th:nth-child(1), td:nth-child(1) { /* Tool/Category column */
+            width: 20%;
+        }
+        
+        th:nth-child(2), td:nth-child(2) { /* Description column */
+            width: 35%;
+        }
+        
+        th:nth-child(3), td:nth-child(3) { /* Links column */
+            width: 35%;
+            display: table-cell !important;
+            vertical-align: middle;
+        }
+        
+        th:nth-child(4), td:nth-child(4) { /* Pricing column */
+            width: 10%;
+            text-align: center;
+            display: table-cell !important;
+            vertical-align: middle;
+        }
+
+        /* Footer styles */
+        .footer {
+            background: #1a1a1a;
+            border-top: 1px solid #3a3a3a;
+            margin-top: 40px;
+            padding: 30px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        .footer p {
+            color: #b0b0b0;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .github-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .github-link:hover {
+            color: #7dd87d;
+        }
+
+        .github-link i {
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            th, td {
+                padding: 15px 10px;
+                font-size: 0.9rem;
+            }
+            
+            .table-container {
+                border: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-cubes"></i> Minecraft Tools Collection</h1>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-tools"></i> Tool/Category</th>
+                        <th><i class="fas fa-file-alt"></i> Description</th>
+                        <th><i class="fas fa-external-link-alt"></i> Links</th>
+                        <th><i class="fas fa-dollar-sign"></i> Pricing</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="category">Command Generators</td>
+                        <td class="description">Generate personalized custom commands</td>
+                        <td class="links">
+                            <a href="https://mcstacker.net/" target="_blank" class="link generator">MCStacker</a>
+                            <a href="https://gamergeeks.net" target="_blank" class="link generator">GamerGeeks</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Block Display Engine</td>
+                        <td class="description">Like Blender but for block and item displays</td>
+                        <td class="links">
+                            <a href="https://bdengine.app/" target="_blank" class="link tool">BD Engine</a>
+                            <a href="https://eszesbalint.github.io/bdstudio/editor" target="_blank" class="link tool">BD Studio</a>
+                            <a href="https://www.gamergeeks.net/apps/minecraft/block-display-command-generator" target="_blank" class="link tool">Block Display Generator</a>
+                            <a href="https://misode.github.io/transformation/" target="_blank" class="link tool">Transformation</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Structure/Biome Finding</td>
+                        <td class="description">Find structures in your world by inputting world seed and choosing version</td>
+                        <td class="links">
+                            <a href="https://www.chunkbase.com/apps/seed-map" target="_blank" class="link">Chunkbase Seed Map</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Map Generator</td>
+                        <td class="description">Upload a picture and turn it into a map</td>
+                        <td class="links">
+                            <a href="https://mc-map.djfun.de/" target="_blank" class="link">MC Map Generator</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Armor Stand</td>
+                        <td class="description">Make personalized commands for armor stands customized how you want</td>
+                        <td class="links">
+                            <a href="https://haselkern.com/Minecraft-ArmorStand/" target="_blank" class="link">Armor Stand Generator</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">.OBJ to Schematic</td>
+                        <td class="description">Turn any OBJ file into WorldEdit, Litematica, etc. schematic</td>
+                        <td class="links">
+                            <a href="https://objtoschematic.com/" target="_blank" class="link">OBJ to Schematic</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Command Updater</td>
+                        <td class="description">Update commands from any version to the latest version</td>
+                        <td class="links">
+                            <a href="https://docs.papermc.io/misc/tools/item-command-converter" target="_blank" class="link">Command Converter</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Wiki Resources</td>
+                        <td class="description">All the info you need in Vanilla Minecraft</td>
+                        <td class="links">
+                            <a href="https://minecraft.wiki/" target="_blank" class="link wiki">Minecraft Wiki</a>
+                            <a href="https://datapack.wiki/" target="_blank" class="link wiki">Datapack Wiki</a>
+                            <a href="https://kubejs.com/wiki" target="_blank" class="link wiki">KubeJS Wiki</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Tools Suite</td>
+                        <td class="description">Various tools from minecraft.tools website</td>
+                        <td class="links">
+                            <a href="https://minecraft.tools/en/custom-crafting.php" target="_blank" class="link">Custom Crafting</a>
+                            <a href="https://minecraft.tools/en/firework.php" target="_blank" class="link">Firework Generator</a>
+                            <a href="https://minecraft.tools/en/spawn.php" target="_blank" class="link">Spawn Generator</a>
+                            <a href="https://minecraft.tools/en/enchant.php" target="_blank" class="link">Enchant Generator</a>
+                            <a href="https://minecraft.tools/en/banner.php" target="_blank" class="link">Banner Generator</a>
+                            <a href="https://minecraft.tools/en/crafting.php" target="_blank" class="link">Crafting Generator</a>
+                            <a href="https://minecraft.tools/en/color-code.php" target="_blank" class="link">Color Codes</a>
+                            <a href="https://minecraft.tools/en/skin.php" target="_blank" class="link">Skin Tools</a>
+                            <a href="https://minecraft.tools/en/armor.php" target="_blank" class="link">Armor Generator</a>
+                            <a href="https://minecraft.tools/en/beacon-color.php" target="_blank" class="link">Beacon Colors</a>
+                            <a href="https://minecraft.tools/en/title.php" target="_blank" class="link">Title Generator</a>
+                            <a href="https://minecraft.tools/en/sign.php" target="_blank" class="link">Sign Generator</a>
+                            <a href="https://minecraft.tools/en/book.php" target="_blank" class="link">Book Generator</a>
+                            <a href="https://minecraft.tools/en/tellraw.php" target="_blank" class="link">Tellraw Generator</a>
+                            <a href="https://minecraft.tools/en/potion.php" target="_blank" class="link">Potion Generator</a>
+                            <a href="https://minecraft.tools/en/shield.php" target="_blank" class="link">Shield Generator</a>
+                            <a href="https://minecraft.tools/en/loots.php" target="_blank" class="link">Loot Generator</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">CraftMC Tools</td>
+                        <td class="description">The most important tools from CraftMC website</td>
+                        <td class="links">
+                            <a href="https://www.craftmc.net/tools/circle-generator-for-minecraft" target="_blank" class="link">Circle Generator</a>
+                            <a href="https://www.craftmc.net/tools/minecraft-redstone-circuit-designer" target="_blank" class="link">Redstone Circuit Designer</a>
+                            <a href="https://www.craftmc.net/tools/resource-pack-merger" target="_blank" class="link">Resource Pack Merger</a>
+                            <a href="https://www.craftmc.net/tools/minecraft-skin-editor" target="_blank" class="link">Skin Editor</a>
+                            <a href="https://www.craftmc.net/tools/minecraft-nbt-editor" target="_blank" class="link">NBT Editor</a>
+                            <a href="https://www.craftmc.net/tools/minecraft-command-generator?tab=villager-trade" target="_blank" class="link">Villager Trade Generator</a>
+                            <a href="https://www.craftmc.net/tools/speech-bubbles" target="_blank" class="link">Speech Bubbles</a>
+                            <a href="https://www.craftmc.net/tools/minecraft-potion-brewing-guide" target="_blank" class="link">Potion Brewing Guide</a>
+                            <a href="https://www.craftmc.net/tools/bedrock-to-java-converter" target="_blank" class="link">Bedrock to Java Converter</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">SkinMC Tools</td>
+                        <td class="description">Important SkinMC tools for skins and more</td>
+                        <td class="links">
+                            <a href="https://skinmc.net/banner/gallery" target="_blank" class="link">Banner Gallery</a>
+                            <a href="https://skinmc.net/totem" target="_blank" class="link">Totem Generator</a>
+                            <a href="https://skinmc.net/avatars" target="_blank" class="link">Avatar Generator</a>
+                            <a href="https://skinmc.net/achievement" target="_blank" class="link">Achievement Generator</a>
+                            <a href="https://skinmc.net/skin-editor" target="_blank" class="link">Skin Editor</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Heads</td>
+                        <td class="description">A gallery of different player heads</td>
+                        <td class="links">
+                            <a href="https://minecraft-heads.com/" target="_blank" class="link">Minecraft Heads</a>
+                            <a href="https://skinmc.net/heads" target="_blank" class="link">SkinMC Heads</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Bedrock Creator</td>
+                        <td class="description">Minecraft bedrock tool for creating addons and stuff</td>
+                        <td class="links">
+                            <a href="https://mctools.dev/" target="_blank" class="link">MCTools Dev</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Enchanting Optimizer</td>
+                        <td class="description">Most efficient way to enchant stuff</td>
+                        <td class="links">
+                            <a href="https://iamcal.github.io/enchant-order/" target="_blank" class="link">Enchant Order</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">World Tool</td>
+                        <td class="description">Convert & edit worlds</td>
+                        <td class="links">
+                            <a href="https://www.universalminecrafttool.com/" target="_blank" class="link">Universal Minecraft Tool</a>
+                        </td>
+                        <td class="price freemium"><i class="fas fa-coins"></i> Freemium</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Server Tools & Tunneling</td>
+                        <td class="description">Tools mostly focused around servers</td>
+                        <td class="links">
+                            <a href="https://mctools.org/" target="_blank" class="link">MC Tools</a>
+                            <a href="https://playit.gg/" target="_blank" class="link">Playit.gg</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Shape Builder</td>
+                        <td class="description">Step by step guide on how to build complicated shapes</td>
+                        <td class="links">
+                            <a href="https://www.plotz.co.uk/plotz-model.php?model=Ellipsoid" target="_blank" class="link">Plotz Model Generator</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Misode Tools</td>
+                        <td class="description">Useful tools for making datapacks</td>
+                        <td class="links">
+                            <a href="https://misode.github.io/loot-table/" target="_blank" class="link">Loot Table</a>
+                            <a href="https://misode.github.io/advancement/" target="_blank" class="link">Advancement</a>
+                            <a href="https://misode.github.io/recipe/" target="_blank" class="link">Recipe</a>
+                            <a href="https://misode.github.io/worldgen/" target="_blank" class="link">World Gen</a>
+                            <a href="https://misode.github.io/damage-type/" target="_blank" class="link">Damage Type</a>
+                            <a href="https://misode.github.io/convert/" target="_blank" class="link">Converter</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Minecraft Science</td>
+                        <td class="description">Redstone & game mechanics</td>
+                        <td class="links">
+                            <a href="https://www.reddit.com/r/redstone/" target="_blank" class="link">Reddit Redstone</a>
+                            <a href="https://www.minecraft-schematics.com/" target="_blank" class="link">Minecraft Schematics</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Easy Map Updater</td>
+                        <td class="description">Update maps between versions</td>
+                        <td class="links">
+                            <a href="https://ezekielelin.com/map/" target="_blank" class="link">Easy Map Updater</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">McAssets</td>
+                        <td class="description">Minecraft assets and resources</td>
+                        <td class="links">
+                            <a href="https://mcasset.cloud/" target="_blank" class="link">McAssets</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Weld</td>
+                        <td class="description">Minecraft world editor</td>
+                        <td class="links">
+                            <a href="https://weld.thedestruc7i0n.ca/" target="_blank" class="link">Weld</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Resource Packs & Mods</td>
+                        <td class="description">Tools for creating resource packs and mods</td>
+                        <td class="links">
+                            <a href="https://blockbench.net/" target="_blank" class="link">Blockbench</a>
+                            <a href="https://www.curseforge.com/minecraft/mc-mods" target="_blank" class="link">CurseForge</a>
+                            <a href="https://www.planetminecraft.com/" target="_blank" class="link">Planet Minecraft</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Creator Websites</td>
+                        <td class="description">Websites for Minecraft creators</td>
+                        <td class="links">
+                            <a href="https://www.minecraft.net/en-us/creator" target="_blank" class="link">Official Creator</a>
+                            <a href="https://creators.minecraft.net/" target="_blank" class="link">Creator Portal</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Server Hosting</td>
+                        <td class="description">Popular server hosting providers</td>
+                        <td class="links">
+                            <a href="https://aternos.org/" target="_blank" class="link">Aternos</a>
+                            <a href="https://minehut.com/" target="_blank" class="link">Minehut</a>
+                            <a href="https://www.bisecthosting.com/" target="_blank" class="link">BisectHosting</a>
+                            <a href="https://apexminecrafthosting.com/" target="_blank" class="link">Apex Hosting</a>
+                            <a href="https://www.shockbyte.com/" target="_blank" class="link">Shockbyte</a>
+                            <a href="https://scalacube.com/" target="_blank" class="link">ScalaCube</a>
+                            <a href="https://www.server.pro/" target="_blank" class="link">Server.pro</a>
+                            <a href="https://melonslice.com/" target="_blank" class="link">MelonSlice</a>
+                            <a href="https://www.ggservers.com/" target="_blank" class="link">GG Servers</a>
+                            <a href="https://hosthavoc.com/" target="_blank" class="link">Host Havoc</a>
+                            <a href="https://www.cubedhost.com/" target="_blank" class="link">CubedHost</a>
+                            <a href="https://pandahosting.org/" target="_blank" class="link">Panda Hosting</a>
+                            <a href="https://ownagehosting.com/" target="_blank" class="link">Ownage Hosting</a>
+                            <a href="https://www.nitrous-networks.co.uk/" target="_blank" class="link">Nitrous Networks</a>
+                            <a href="https://www.mcprohosting.com/" target="_blank" class="link">MCProHosting</a>
+                            <a href="https://www.fluctis.com/" target="_blank" class="link">Fluctis</a>
+                            <a href="https://www.dedicatedmc.io/" target="_blank" class="link">DedicatedMC</a>
+                            <a href="https://www.pebblehost.com/" target="_blank" class="link">PebbleHost</a>
+                            <a href="https://skynode.pro/" target="_blank" class="link">SkyNode</a>
+                            <a href="https://www.sparkedhost.com/" target="_blank" class="link">Sparked Host</a>
+                            <a href="https://fallinghosting.com/" target="_blank" class="link">Falling Hosting</a>
+                            <a href="https://cliffnodes.host/" target="_blank" class="link">CliffNodes</a>
+                            <a href="https://www.exodus-hosting.net/" target="_blank" class="link">Exodus Hosting</a>
+                            <a href="https://limehosting.org/" target="_blank" class="link">Lime Hosting</a>
+                            <a href="https://www.hosthorde.com/" target="_blank" class="link">HostHorde</a>
+                            <a href="https://envirohost.net/" target="_blank" class="link">EnviroHost</a>
+                            <a href="https://www.kineticnetwork.net/" target="_blank" class="link">Kinetic Network</a>
+                            <a href="https://mchost.cc/" target="_blank" class="link">MC Host</a>
+                        </td>
+                        <td class="price freemium"><i class="fas fa-coins"></i> Freemium</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Modded Tools</td>
+                        <td class="description">Tools for modded Minecraft</td>
+                        <td class="links">
+                            <a href="https://www.curseforge.com/minecraft/modpacks" target="_blank" class="link">CurseForge Modpacks</a>
+                            <a href="https://www.technicpack.net/" target="_blank" class="link">Technic Pack</a>
+                            <a href="https://www.feed-the-beast.com/" target="_blank" class="link">Feed The Beast</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Image to Display</td>
+                        <td class="description">Convert images to Minecraft displays</td>
+                        <td class="links">
+                            <a href="https://www.gamergeeks.net/apps/minecraft/block-display-command-generator" target="_blank" class="link">Image to Display</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">MCMeta</td>
+                        <td class="description">Minecraft metadata tools</td>
+                        <td class="links">
+                            <a href="https://github.com/Altirix/mcmeta" target="_blank" class="link">MCMeta</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">TagLib</td>
+                        <td class="description">Minecraft tag library</td>
+                        <td class="links">
+                            <a href="https://github.com/Arcensoth/taglib" target="_blank" class="link">TagLib</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                    <tr>
+                        <td class="category">Standard Galactic Alphabet</td>
+                        <td class="description">Enchanting table language translator</td>
+                        <td class="links">
+                            <a href="https://lingojam.com/StandardGalacticAlphabet" target="_blank" class="link">Standard Galactic Translator</a>
+                        </td>
+                        <td class="price free"><i class="fas fa-gift"></i> Free</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Created by <a href="https://github.com/Vanilama-modded" target="_blank" class="github-link">
+                <i class="fab fa-github"></i> Vanilama-modded
+            </a></p>
+        </div>
+    </footer>
+</body>
+</html>
